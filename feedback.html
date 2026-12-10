@@ -67,14 +67,14 @@
                     <label for="comments">Comments</label>
 
                     <textarea id="comments" name="comments" rows="5" placeholder="Write your feedback here..." required
-                        minlength="15" aria-describedby="commentsHelp commentsError" aria-invalid="false"></textarea>
+                        minlength="15" maxlength="50" commentsHelp commentsError" aria-invalid="false"></textarea>
 
                     <small id="commentsHelp">
-                        Minimum 15 characters.
+                        Minimum 15 characters and Maximum 50 characters.
                     </small>
 
                     <p class="character-counter" id="characterCounter" aria-live="polite">
-                        0 characters (minimum 15)
+                        0 characters (minimum 15 & maximum 50)
                     </p>
 
                     <p class="field-error" id="commentsError" aria-live="polite"></p>

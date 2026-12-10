@@ -29,6 +29,7 @@ function showFieldError(input, errorElement, message) {
 // clearing an error message
 function clearFieldError(input, errorElement) {
     input.classList.remove("error");
+    input.classList.remove("valid");
     input.setAttribute("aria-invalid", "false");
     errorElement.textContent = "";
 }
@@ -97,11 +98,11 @@ function validateComments() {
 
     clearFieldError(commentsInput, commentsError);
 
-    if (comments.length < 15) {
+    if (comments.length < 15 || comments.length > 50) {
         showFieldError(
             commentsInput,
             commentsError,
-            "Please enter at least 15 characters."
+            "Comments must be between 15 and 50 characters."
         );
         return false;
     }
@@ -138,9 +139,9 @@ function updateCharacterCounter() {
     const count = commentsInput.value.trim().length;
 
     characterCounter.textContent =
-        count + " characters (minimum 15)";
+        count + " / 50 characters (minimum 15)";
 
-    if (count >= 15) {
+    if (count >= 15 && count <= 50) {
         characterCounter.classList.add("valid");
     } else {
         characterCounter.classList.remove("valid");
@@ -165,7 +166,11 @@ function resetForm() {
 commentsInput.addEventListener("input", function () {
     updateCharacterCounter();
 
-    if (commentsInput.value.trim().length >= 15) {
+    if (
+        commentsInput.value.trim().length >= 15 &&
+        commentsInput.value.trim().length <= 50
+
+) {
         clearFieldError(commentsInput, commentsError);
         commentsInput.classList.add("valid");
     }
